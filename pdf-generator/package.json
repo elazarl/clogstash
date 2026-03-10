@@ -1,0 +1,15 @@
+{
+  "name": "pdf-hebrew-english-generator",
+  "version": "1.0.0",
+  "description": "Generate PDF documents with Hebrew and English word pairs using jsPDF",
+  "main": "generate-pdf.js",
+  "scripts": {
+    "setup": "node setup.js",
+    "generate": "node generate-pdf.js",
+    "start": "node setup.js && node generate-pdf.js"
+  },
+  "dependencies": {
+    "jspdf": "^2.5.1"
+  },
+  "license": "MIT"
+}
