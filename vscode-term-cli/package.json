@@ -1,0 +1,101 @@
+{
+  "name": "vscode-term-cli",
+  "displayName": "Terminal CLI (cmux socket)",
+  "description": "Drive VS Code's integrated terminals from outside the editor over a cmux-compatible Unix control socket.",
+  "version": "0.1.0",
+  "license": "MIT",
+  "publisher": "aiherd",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aiherd-dev/vscode-term-cli.git"
+  },
+  "engines": {
+    "vscode": "^1.93.0",
+    "node": ">=20"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "terminal",
+    "cmux",
+    "automation",
+    "socket",
+    "cli"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "configuration": {
+      "title": "Terminal CLI",
+      "properties": {
+        "termCli.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Listen on the control socket when the window starts."
+        },
+        "termCli.socketPath": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Path to the Unix control socket. Empty uses `~/.local/state/vscode-term-cli/vscode-term.sock`. `~` is expanded. When the path is already held by another live listener (a second VS Code window, or cmux itself), a `-<pid>` suffixed path is used instead."
+        },
+        "termCli.captureOutput": {
+          "type": "boolean",
+          "default": true,
+          "description": "Record terminal output via shell integration so surface.read_text (cmux read-screen) can return it. Only output from commands that shell integration reports is captured."
+        },
+        "termCli.captureLimit": {
+          "type": "number",
+          "default": 200000,
+          "minimum": 1000,
+          "description": "Maximum number of captured characters kept per terminal."
+        },
+        "termCli.allowCreate": {
+          "type": "boolean",
+          "default": true,
+          "description": "Allow socket clients to create terminals (workspace.create, pane.create, surface.create, surface.split)."
+        },
+        "termCli.allowSend": {
+          "type": "boolean",
+          "default": true,
+          "description": "Allow socket clients to send text and keys into terminals (surface.send_text, surface.send_key). Anything a client sends runs with your shell's privileges."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "termCli.showSocketPath",
+        "title": "Terminal CLI: Show Control Socket Path",
+        "category": "Terminal CLI"
+      },
+      {
+        "command": "termCli.restart",
+        "title": "Terminal CLI: Restart Control Socket Server",
+        "category": "Terminal CLI"
+      },
+      {
+        "command": "termCli.stop",
+        "title": "Terminal CLI: Stop Control Socket Server",
+        "category": "Terminal CLI"
+      },
+      {
+        "command": "termCli.showLog",
+        "title": "Terminal CLI: Show Log",
+        "category": "Terminal CLI"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "tsc -p ./tsconfig.test.json && node --test out-test/test/protocol.test.js",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/vscode": "^1.93.0",
+    "typescript": "^5.5.0"
+  }
+}
